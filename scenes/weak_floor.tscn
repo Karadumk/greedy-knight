@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b40rnnx2xk6v7"]
+
+[ext_resource type="Script" uid="uid://bwenvodvk553j" path="res://scenes/weak_floor.gd" id="1_wbb2q"]
+[ext_resource type="Texture2D" uid="uid://hw42ry7hv7c2" path="res://assets/sprites/platforms.png" id="2_up26s"]
+[ext_resource type="AudioStreamWAV" path="res://assets/sounds/explosion.wav" id="snd_break"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uihhw"]
+size = Vector2(96, 27)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h4ip5"]
+size = Vector2(80, 10)
+
+[node name="WeakFloor" type="StaticBody2D" unique_id=1202986300]
+script = ExtResource("1_wbb2q")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2057458403]
+scale = Vector2(3, 3)
+texture = ExtResource("2_up26s")
+region_enabled = true
+region_rect = Rect2(16, 16, 32, 9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=485656902]
+shape = SubResource("RectangleShape2D_uihhw")
+
+[node name="Sensor" type="Area2D" parent="." unique_id=192149960]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sensor" unique_id=492318530]
+position = Vector2(0, -18)
+shape = SubResource("RectangleShape2D_h4ip5")
+
+[node name="BreakSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("snd_break")
+volume_db = -6.0
+
+[connection signal="body_entered" from="Sensor" to="." method="_on_sensor_body_entered"]
